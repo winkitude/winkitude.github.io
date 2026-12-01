@@ -1,85 +1,196 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]-->
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <title>Ari Winkleman</title>
-  <meta name="description" content="Ari Winkleman">
-  <meta name="viewport" content="width=device-width">
-  <link rel="shortcut icon" href="favicon.ico" >
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 
+  <title>Web Ads — Ari Winkleman</title>
+  <meta name="description" content="Web ads designed by Ari Winkleman, organized by size." />
+  <link rel="canonical" href="https://winkitude.com/ads.html" />
 
-  <!--[if lt IE 9]>
-      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-      <script>window.html5 || document.write('<script src="js/vendor/html5shiv.js"><\/script>')</script>
-  <![endif]-->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="shortcut icon" href="favicon.ico" />
 
-
-<!-- FONTS -->
   <!-- FONTS -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/hty3kgh.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-<!-- Styles -->
+  <!-- Base styles -->
   <link href="css/normalize.css" rel="stylesheet" />
-  <link href="css/grid.css" rel="stylesheet" />
   <link href="css/screen.css" rel="stylesheet" />
+
+<style>
+/* Ads page only — class names are prefixed "ad-" so they don't touch screen.css */
+.ad-size {
+  margin: 0 0 64px 0;
+}
+
+.ad-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 0 0 32px 0;
+}
+
+.ad-group:last-child {
+  margin-bottom: 0;
+}
+
+.ad-group img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tall ads (600 x 1200): sit side by side and scale down to fit the wrap */
+.ad-group--tall img {
+  width: calc((100% - 64px) / 5);
+}
+
+@media (max-width: 900px) {
+  .ad-group--tall img {
+    width: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 520px) {
+  .ad-group--tall img {
+    width: calc((100% - 16px) / 2);
+  }
+}
+</style>
 
 </head>
 
 <body>
-<div class="container clearfix">
-	<div id="content">
-		<div class="ads">
-			<h1>Ari Winkleman</h1>
-		
-		<hr>
-	
-			<br>
-			
-			
-		
-	
-		
-	<div class="ads">
-		<p>450 x 180</p><br>
-		<img src="images/ads/450x180.gif">&nbsp;<img src="images/ads/450x180-b.gif">
-		<p style="display:block;">600 x 90</p> 
-		<img src="images/ads/600x90.gif">&nbsp;<img src="images/ads/600x90-b.gif">&nbsp;<img src="images/ads/600x90-c.gif">
-		<p style="display:block;">320 x 240</p>
-		<img src="images/ads/320x240.gif">&nbsp;<img src="images/ads/320x240-b.gif">
-	  <p style="display:block;">650 x 170</p>
-		<img src="images/ads/650x170.gif">
-	  <p style="display:block;">600 x 1200</p>
-		<img src="images/ads/600x1200.png">&nbsp;<img src="images/ads/600x1200-b.png">&nbsp;<img src="images/ads/600x1200-c.png">&nbsp;<img src="images/ads/600x1200-d.png">&nbsp;<img src="images/ads/600x1200-e.png">	
-	</div>
-	
-		<footer class="grid_12">
+  <a class="skip" href="#main">Skip to content</a>
 
-</footer>
+<header class="site-header">
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+    <!-- Left side -->
+    <div class="masthead">
+      <a href="index.html">Ari Winkleman</a>
+    </div>
 
+    <!-- Right side: icons -->
+    <div class="contact-icons" style="display:flex; gap:16px; align-items:center;">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/ari-winkleman/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5
+                   5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11
+                   19h-3v-10h3v10zm-1.5-11.27c-.97 0-1.75-.79-1.75-1.76
+                   0-.97.78-1.76 1.75-1.76s1.75.79
+                   1.75 1.76c0 .97-.78 1.76-1.75 1.76zm13.5
+                   11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87
+                   0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.88v1.36h.04c.4-.75
+                   1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6
+                   4.6v5.6z"/>
+        </svg>
+      </a>
 
-</div>
+      <!-- Email -->
+      <a href="mailto:ariswinkleman@gmail.com" aria-label="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 13.065l-11.99-7.065h23.98l-11.99 7.065zm0
+                   2.935l-12-7.065v11.065h24v-11.065l-12
+                   7.065z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<br><br>
 
+  <main id="main">
+    <section class="ads">
+      <div class="wrap">
+        <h1 class="visually-hidden">Web Ads – Ari Winkleman</h1>
 
-</div>
+      
 
+        <!-- ========== 600 x 90 ========== -->
+        <div class="ad-size">
+          <h2 class="section-hed">600 x 90</h2>
+          <div class="ad-group">
+            <img src="images/ads/600x90.gif" alt="600 x 90 web ad" loading="lazy" />
+            <img src="images/ads/600x90-b.gif" alt="600 x 90 web ad" loading="lazy" />
+            <img src="images/ads/600x90-c.gif" alt="600 x 90 web ad" loading="lazy" />
+          </div>
+          <!-- next 600 x 90 set:
+          <div class="ad-group">
+            <img src="images/ads/600x90-NEW-a.gif" alt="600 x 90 web ad" loading="lazy" />
+            <img src="images/ads/600x90-NEW-b.gif" alt="600 x 90 web ad" loading="lazy" />
+          </div>
+          -->
+        </div>
 
+        <!-- ========== 728 x 90 ========== -->
+        <div class="ad-size">
+          <h2 class="section-hed">728 x 90</h2>
+          <div class="ad-group">
+            <img src="images/ads/728x90.gif" alt="728 x 90 web ad" loading="lazy" />
+            <img src="images/ads/728x90-b.gif" alt="728 x 90 web ad" loading="lazy" />
+            <img src="images/ads/728x90-c.gif" alt="728 x 90 web ad" loading="lazy" />
+          </div>
+        </div>
 
+        <!-- ========== 300 x 250 ========== -->
+        <div class="ad-size">
+          <h2 class="section-hed">300 x 250</h2>
+          <div class="ad-group">
+            <img src="images/ads/300x250.gif" alt="300 x 250 web ad" loading="lazy" />
+            <img src="images/ads/300x250-b.gif" alt="300 x 250 web ad" loading="lazy" />
+            <img src="images/ads/300x250-c.gif" alt="300 x 250 web ad" loading="lazy" />
+          </div>
+        </div>
 
-	<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8FK0VXYYGX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+        <!-- ========== 300 x 600 ========== -->
+        <div class="ad-size">
+          <h2 class="section-hed">300 x 600</h2>
+          <div class="ad-group">
+            <img src="images/ads/300x600.png" alt="300 x 600 web ad" loading="lazy" />
+            <img src="images/ads/300x600-b.png" alt="300 x 600 web ad" loading="lazy" />
+            <img src="images/ads/300x600-c.png" alt="300 x 600 web ad" loading="lazy" />
+          </div>
+        </div>
 
-  gtag('config', 'G-8FK0VXYYGX');
-</script>
+        <!-- ========== 970 x 250 ========== -->
+        <div class="ad-size">
+          <h2 class="section-hed">970 x 250</h2>
+          <div class="ad-group">
+            <img src="images/ads/970x250.png" alt="970 x 250 web ad" loading="lazy" />
+            <img src="images/ads/970x250-b.png" alt="970 x 250 web ad" loading="lazy" />
+            <img src="images/ads/970x250-c.png" alt="970 x 250 web ad" loading="lazy" />
+            <img src="images/ads/970x250-d.png" alt="970 x 250 web ad" loading="lazy" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <small>&copy; <span id="year"></span> Ari Winkleman</small>
+    </div>
+  </footer>
+
+  <!-- Minimal JS just for the year -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8FK0VXYYGX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8FK0VXYYGX');
+  </script>
 </body>
 </html>

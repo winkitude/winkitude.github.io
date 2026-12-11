@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>Ari Winkleman - Guidelines & Systems</title>
+  <meta name="description" content="Ari Winkleman - Guidelines & Systems" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="shortcut icon" href="favicon.ico" />
+
+  <!-- FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Base styles -->
+  <link href="css/normalize.css" rel="stylesheet" />
+  <link href="css/screen.css?v=10" rel="stylesheet" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+ <header class="site-header">
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+    <!-- Left side -->
+    <div class="masthead">
+      <a href="index.html">Ari Winkleman</a>
+    </div>
+
+    <!-- Right side: icons -->
+    <div class="contact-icons" style="display:flex; gap:16px; align-items:center;">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/ari-winkleman/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 
+                   5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 
+                   19h-3v-10h3v10zm-1.5-11.27c-.97 0-1.75-.79-1.75-1.76 
+                   0-.97.78-1.76 1.75-1.76s1.75.79 
+                   1.75 1.76c0 .97-.78 1.76-1.75 1.76zm13.5 
+                   11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 
+                   0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.88v1.36h.04c.4-.75 
+                   1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 
+                   4.6v5.6z"/>
+        </svg>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:ariswinkleman@gmail.com" aria-label="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 13.065l-11.99-7.065h23.98l-11.99 7.065zm0 
+                   2.935l-12-7.065v11.065h24v-11.065l-12 
+                   7.065z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+<br><br>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="intro">
+      <div class="wrap">
+        <h2 class="prelede">Guidelines &amp; Systems</h2>
+        <p class="lede">
+          I build guidelines that help teams move fast without losing quality—clear rules, reusable templates, and examples that scale across brands, video, and data visualization. Below are a few lanes that show how I use systems to raise the floor and keep the work consistent.
+        </p>
+        <br><br>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Lane 1: Eurasia Group brand system -->
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-hed">Eurasia Group – Brand system</h2>
+        <div class="grid" style="grid-template-columns: 1fr 1.6fr; gap: 24px;">
+          <figure class="card">
+            <span class="thumb">
+              <img src="images/eg/eg_homepage.gif" alt="EG brand rules preview" loading="lazy" />
+            </span>
+          </figure>
+          <div>
+            <p class="dek">
+              I led the build-out of a practical brand system that could flex from flagship reports to daily client materials. My focus was on clarity and adoption: logo rules, color and type scales, layout grids, and downloadable assets that let analysts and designers produce consistent work quickly.
+            </p>
+            <p class="dek">
+  <a href="guidelines/EG_Brand_Guidelines.html"
+     style="display:inline-block; padding:10px 18px; border:1px solid #00205b; color:#00205b; text-decoration:none; border-radius:4px; margin-top:8px; font-weight:500;">
+    View EG Brand Guidelines →
+  </a>
+</p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+          <figure class="card"><span class="thumb"><img src="images/guidelines/guidelines-03.png" alt="Cover system" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/guidelines/eg-accessibility.png" alt="Color & accessibility" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/guidelines/logo-spacing.png" alt="Anatomy of a logo" loading="lazy" /></span></figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Lane 2: GZERO brand -->
+    <section class="section" id="lane-gzero">
+      <div class="wrap">
+        <h2 class="section-hed">GZERO – Brand development</h2>
+        <div class="grid" style="grid-template-columns: 1fr 1.6fr; gap: 24px;">
+          <figure class="card">
+            <span class="thumb">
+              <img src="images/guidelines/GZERO_brand.gif" alt="GZERO branding" loading="lazy" />
+            </span>
+          </figure>
+          <div>
+            <p class="dek">
+              I evolved the GZERO identity for a fast editorial environment—daily news, long-form, events, and partnerships. The guidelines balance strong recognition with room to move, so producers and designers can ship quickly without breaking the brand.
+            </p>
+            
+              <p class="dek">
+  <a href="gzero.html"
+     style="display:inline-block; padding:10px 18px; border:1px solid #00205b; color:#00205b; text-decoration:none; border-radius:4px; margin-top:8px; font-weight:500;">
+    See GZERO work →
+  </a>
+</p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+          <figure class="card"><span class="thumb"><img src="images/guidelines/publications_tree.png" alt="Brand guidelines sample" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/guidelines/GZERO_color.png" alt="Brand in use across surfaces" loading="lazy" /></span></figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Lane 3: Charts & data viz standards -->
+    <section class="section" id="lane-charts">
+      <div class="wrap">
+        <h2 class="section-hed">Charts &amp; data visualization standards</h2>
+        <div class="grid" style="grid-template-columns: 1fr 1.6fr; gap: 24px;">
+          <figure class="card">
+            <span class="thumb">
+              <img src="images/guidelines/guidelines1.png" alt="Chart spec" loading="lazy" />
+            </span>
+          </figure>
+          <div>
+            <p class="dek">
+              I standardized chart typography, color ramps, gridlines, and source/notes hierarchy—and built Excel/PPT templates so non-designers could produce work that stays readable and on brand. These rules show up everywhere from daily briefs to flagship reports.
+            </p>
+          
+
+           <p class="dek"></p> <a href="guidelines/EG_Brand_Guidelines.html#charts"
+     style="display:inline-block; padding:10px 18px; border:1px solid #00205b; color:#00205b; text-decoration:none; border-radius:4px; margin-top:8px; font-weight:500;">
+    View Chart Guidelines →</a>&nbsp;|&nbsp;<a href="tr.html">View Top Risks →</a>&nbsp;|&nbsp;<a href="graphictruth.html">View Graphic Truth →</a></p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+          <figure class="card"><span class="thumb"><img src="images/guidelines/guidelines-05.png" alt="Color pairing rules" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/guidelines/chart-map.png" alt="Map spec" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/guidelines/chart-table.png" alt="Table spec" loading="lazy" /></span></figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Closing takeaway -->
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-hed">What this enables</h2>
+        <p class="dek">
+          Systems are how I scale design: clear rules, reusable assets, and examples that anyone can use. The result is faster delivery, fewer revisions, and work that looks like it came from one team—even when many hands are on it.
+        </p>
+        <p class="dek"><a href="index.html">Back to homepage →</a></p>
+      </div>
+    </section>
+  </main>
+
+ <footer class="site-footer">
+    <div class="wrap">
+      <small>&copy; <span id="year"></span> Ari Winkleman</small>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8FK0VXYYGX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8FK0VXYYGX');
+  </script>
+</body>
+</html>

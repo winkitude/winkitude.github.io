@@ -17,6 +17,25 @@
   <!-- Base styles -->
   <link href="css/normalize.css" rel="stylesheet" />
   <link href="css/screen.css?v=10" rel="stylesheet" />
+
+  <style>
+    /* Show each image at its own shape instead of cropping to 16:10 */
+    .section .card .thumb { aspect-ratio: auto; }
+    .section .card .thumb img { position: static; width: 100%; height: auto; }
+    .section .grid { align-items: start; }
+    .section figure.card { margin: 0; }
+
+    /* More breathing room around sections and image rows */
+    .section { padding: 28px 0 36px; }
+    .section .section-hed { margin-bottom: 24px; }
+    .section .grid + .grid { margin-top: 32px !important; }
+    main > .rule { margin: 32px auto; }
+
+    /* One button style for the whole page */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .btn { display: inline-block; padding: 10px 18px; border: 1px solid #00205b; color: #00205b; text-decoration: none; border-radius: 4px; font-weight: 500; }
+    .btn:hover { background: #00205b; color: #fff; }
+  </style>
 </head>
 
 <body>
@@ -65,9 +84,37 @@
       <div class="wrap">
         <h2 class="prelede">Guidelines &amp; Systems</h2>
         <p class="lede">
-          I build guidelines that help teams move fast without losing quality—clear rules, reusable templates, and examples that scale across brands, video, and data visualization. Below are a few lanes that show how I use systems to raise the floor and keep the work consistent.
+          I build guidelines that help teams move fast without losing quality. Clear rules, reusable templates, and real examples for brands, video, and data visualization. Here are a few of them.
         </p>
         <br><br>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Lane: Defense Priorities chart guidelines -->
+    <section class="section" id="lane-defp">
+      <div class="wrap">
+        <h2 class="section-hed">Defense Priorities – Chart guidelines</h2>
+        <div class="grid" style="grid-template-columns: 1fr 1.6fr; gap: 24px;">
+          <figure class="card">
+            <a href="defp_chart_guidelines.html" class="thumb">
+              <img src="images/defp/defp_01_cover.webp" alt="DEFP chart guidelines cover" loading="lazy" />
+            </a>
+          </figure>
+          <div>
+            <p class="dek">
+              Chart guidelines for a foreign policy think tank. Their charts come from researchers, communications staff, and outside contractors, so I wrote them for people who aren't designers. Gray by default, blue to direct attention, fixed artboard sizes, and a labeled anatomy page for every core chart type.
+            </p>
+            <p class="btn-row"><a href="defp_chart_guidelines.html" class="btn">View DEFP Chart Guidelines →</a></p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+          <figure class="card"><span class="thumb"><img src="images/defp/defp_02_color.webp" alt="Color system and contrast check" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/defp/defp_06_bar.webp" alt="Bar chart anatomy" loading="lazy" /></span></figure>
+          <figure class="card"><span class="thumb"><img src="images/defp/defp_07_line.webp" alt="Line chart anatomy" loading="lazy" /></span></figure>
+        </div>
       </div>
     </section>
 
@@ -85,14 +132,9 @@
           </figure>
           <div>
             <p class="dek">
-              I led the build-out of a practical brand system that could flex from flagship reports to daily client materials. My focus was on clarity and adoption: logo rules, color and type scales, layout grids, and downloadable assets that let analysts and designers produce consistent work quickly.
+              I led the build-out of a brand system that had to work for everything from flagship reports to daily client materials. I focused on making it easy to follow. Logo rules, color and type scales, layout grids, and downloadable assets so analysts and designers could make consistent work fast.
             </p>
-            <p class="dek">
-  <a href="guidelines/EG_Brand_Guidelines.html"
-     style="display:inline-block; padding:10px 18px; border:1px solid #00205b; color:#00205b; text-decoration:none; border-radius:4px; margin-top:8px; font-weight:500;">
-    View EG Brand Guidelines →
-  </a>
-</p>
+            <p class="btn-row"><a href="guidelines/EG_Brand_Guidelines.html" class="btn">View EG Brand Guidelines →</a></p>
           </div>
         </div>
 
@@ -118,15 +160,10 @@
           </figure>
           <div>
             <p class="dek">
-              I evolved the GZERO identity for a fast editorial environment—daily news, long-form, events, and partnerships. The guidelines balance strong recognition with room to move, so producers and designers can ship quickly without breaking the brand.
+              I evolved the GZERO identity for a fast editorial shop: daily news, long-form, events, and partnerships. The guidelines keep the brand recognizable but leave room to move, so producers and designers can ship quickly without breaking it.
             </p>
             
-              <p class="dek">
-  <a href="gzero.html"
-     style="display:inline-block; padding:10px 18px; border:1px solid #00205b; color:#00205b; text-decoration:none; border-radius:4px; margin-top:8px; font-weight:500;">
-    See GZERO work →
-  </a>
-</p>
+              <p class="btn-row"><a href="gzero.html" class="btn">See GZERO work →</a></p>
           </div>
         </div>
 
@@ -151,13 +188,15 @@
           </figure>
           <div>
             <p class="dek">
-              I standardized chart typography, color ramps, gridlines, and source/notes hierarchy—and built Excel/PPT templates so non-designers could produce work that stays readable and on brand. These rules show up everywhere from daily briefs to flagship reports.
+              I standardized chart type, color ramps, gridlines, and how sources and notes are set. Then I built Excel and PowerPoint templates so non-designers could make charts that stay readable and on brand. These rules show up in everything from daily briefs to flagship reports.
             </p>
           
 
-           <p class="dek"></p> <a href="guidelines/EG_Brand_Guidelines.html#charts"
-     style="display:inline-block; padding:10px 18px; border:1px solid #00205b; color:#00205b; text-decoration:none; border-radius:4px; margin-top:8px; font-weight:500;">
-    View Chart Guidelines →</a>&nbsp;|&nbsp;<a href="tr.html">View Top Risks →</a>&nbsp;|&nbsp;<a href="graphictruth.html">View Graphic Truth →</a></p>
+           <p class="btn-row">
+              <a href="guidelines/EG_Brand_Guidelines.html#charts" class="btn">View Chart Guidelines →</a>
+              <a href="tr.html" class="btn">View Top Risks →</a>
+              <a href="graphictruth.html" class="btn">View Graphic Truth →</a>
+            </p>
           </div>
         </div>
 
@@ -176,7 +215,7 @@
       <div class="wrap">
         <h2 class="section-hed">What this enables</h2>
         <p class="dek">
-          Systems are how I scale design: clear rules, reusable assets, and examples that anyone can use. The result is faster delivery, fewer revisions, and work that looks like it came from one team—even when many hands are on it.
+          Systems are how I scale design. Clear rules, reusable assets, and examples anyone can use. The result is faster turnaround, fewer revisions, and work that looks like it came from one team, even when a lot of people touch it.
         </p>
         <p class="dek"><a href="index.html">Back to homepage →</a></p>
       </div>

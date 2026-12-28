@@ -10,7 +10,7 @@ Year,Sitting president,President's party,House seat changes,Senate seat changes,
 1822,James Monroe,Democratic-Republican,34,0,189,44,187,48,Maintained Majority,Maintained Majority
 1826,John Quincy Adams,Democratic-Republican,-9,-2,100,19,213,48,Lost Control,Remained Minority
 1830,Andrew Jackson,Democratic,-10,1,126,26,213,48,Maintained Majority,Maintained Majority
-1834,Andrew Jackson,Democratic,0,1,143,22,240,48,Maintained Majority,Lost Control
+1834,Andrew Jackson,Democratic,0,1,143,22,240,48,Maintained Majority,Remained Minority
 1838,Martin Van Buren,Democratic,-3,-7,125,28,242,52,Maintained Majority,Maintained Majority
 1842,John Tyler,Whig,-69,-3,73,27,242,52,Lost Control,Maintained Majority
 1846,James K. Polk,Democratic,-30,2,112,35,228,58,Lost Control,Maintained Majority
@@ -52,10 +52,10 @@ Year,Sitting president,President's party,House seat changes,Senate seat changes,
 1990,George HW Bush,Republican,-8,-1,167,44,435,100,Remained Minority,Remained Minority
 1994,Bill Clinton,Democratic,-54,-9,204,47,435,100,Lost Control,Lost Control
 1998,Bill Clinton,Democratic,4,0,211,45,435,100,Remained Minority,Remained Minority
-2002,George W Bush,Republican,8,2,229,51,435,100,Maintained Majority,Maintained Majority
+2002,George W Bush,Republican,8,2,229,51,435,100,Maintained Majority,Gained Control
 2006,George W Bush,Republican,-32,-6,199,49,435,100,Lost Control,Lost Control
 2010,Barack Obama,Democratic,-63,-6,193,53,435,100,Lost Control,Maintained Majority
 2014,Barack Obama,Democratic,-13,-9,188,46,435,100,Remained Minority,Lost Control
 2018,Donald Trump,Republican,-41,2,200,53,435,100,Lost Control,Maintained Majority
 2022,Joe Biden,Democratic,-9,1,213,51,435,100,Lost Control,Maintained Majority
-2026,Donald Trump,Republican,-54,-9,166,44,435,100,Lost Control,Lost Control
+2026,Donald Trump,Republican,-45,-9,175,44,435,100,Lost Control,Lost Control

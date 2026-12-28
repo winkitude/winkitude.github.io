@@ -1,0 +1,43 @@
+[
+  {
+    "image": "2027-01-01-lastfm-top-50.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits"
+    ],
+    "accessibility_title": "All-time top 50",
+    "accessibility_description": "A rank chart of my 50 most-played artists on last.fm from 2008 to 2026, colored by genre. Modest Mouse has been first every year. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-03-midterm-elections.png",
+    "date": "2027-01-03",
+    "keywords": [
+      "midterm elections",
+      "politics",
+      "USA",
+      "Congress",
+      "approval rating",
+      "Trump"
+    ],
+    "accessibility_title": "The mid terms",
+    "accessibility_description": "A scatter plot of presidential approval against House seat change for every midterm since 1946. The president's party usually loses seats. In 2026, with approval at 37 percent, Republicans lost 45 seats, close to the trend line."
+  },
+  {
+    "image": "2027-01-03-midterm-seat-changes.png",
+    "date": "2027-01-03",
+    "keywords": [
+      "midterm elections",
+      "politics",
+      "USA",
+      "Congress",
+      "House",
+      "Senate"
+    ],
+    "accessibility_title": "US Midterm Election Seat Changes",
+    "accessibility_description": "A table of House and Senate seats gained or lost by the president's party in each midterm from 1950 to 2026. Links to the full table, which goes back to 1790.",
+    "article_url": "charts/midterm.html"
+  }
+]

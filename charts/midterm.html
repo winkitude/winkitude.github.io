@@ -6,52 +6,131 @@
   <title>US Midterm Election Seat Changes</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link href="https://fonts.googleapis.com/css2?family=Poltawski+Nowy:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/hty3kgh.css">
   <link href="../css/normalize.css" rel="stylesheet" />
-  <link href="../css/grid.css" rel="stylesheet" />
-  <link href="../css/screen.css" rel="stylesheet" />
-  <link href="../css/styles.css" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../css/screen.css?v=10" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
   <style>
-    body { font-family:'Open Sans', Arial, sans-serif; }
-    table { font-size: 0.85em; }
-    .arrow-up::before { content: '\25B2 '; }
-    .arrow-down::before { content: '\25BC '; }
-    .content-wrapper { max-width: 900px; margin: 0 auto; }
-    .badge {
-      font-size: 0.75em;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      display: inline-block;
+    :root {
+      --loss: #be0a23;
+      --gain: #f7941d;
+      --label: #58595b;
+      --grid: #e6e6e6;
+      --title-h: 120px; /* measured by the script below */
     }
-    .badge-green {
-      background: #c8e6c9;
-      color: #1b5e20;
+    body { background: #fff; }
+    .chart { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Title and column labels stay at the top of the page while scrolling */
+    .chart-title {
+      position: sticky; top: 0; z-index: 3;
+      background: #fff; text-align: center; padding: 20px 0 12px;
     }
-    .badge-red {
-      background: #ffcdd2;
-      color: #b71c1c;
+    .chart-title h1 {
+      font: 400 clamp(27px, 5vw, 46px)/1.08 "adobe-caslon-pro", serif;
+      color: #000; margin: 0 0 6px; text-wrap: balance;
     }
-    .badge-gray {
-      background: #eeeeee;
-      color: #424242;
+    .chart-title p {
+      font: 400 clamp(16px, 2.4vw, 21px)/1.2 "adobe-caslon-pro", serif;
+      color: #000; margin: 0; text-wrap: balance;
+    }
+    .key {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px;
+      list-style: none; margin: 10px 0 0; padding: 0;
+      font-size: 12px; color: var(--label);
     }
 
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; color: var(--ink); }
+    thead th {
+      position: sticky; top: calc(var(--title-h) - 1px); z-index: 2;
+      background: #fff; border-bottom: 1.5px solid #222;
+      font-weight: 600; font-size: 13px; line-height: 1.2;
+      text-align: left; vertical-align: bottom; padding: 8px 10px;
+    }
+    td, tbody th { border-bottom: 1px solid var(--grid); padding: 5px 10px; text-align: left; }
+    tbody tr:hover > * { background-color: #faf7f2; }
+    td.num { text-align: right; }
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    th.num { text-align: right; }
+    .num b { font-weight: 600; }
+    .pct { display: inline-block; min-width: 62px; }
+    td.heat, tbody tr:hover td.heat { background-color: var(--heat); color: #000; }
+    td.heat.dark, tbody tr:hover td.heat.dark { color: #fff; }
+    .year { font-weight: 600; border-left: 6px solid var(--party); }
+    .president { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .president img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }
+    .party { white-space: nowrap; }
+    .party-small { display: none; }
+    .control { white-space: nowrap; }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    .dot-lost { background: var(--loss); }
+    .dot-gained { background: var(--gain); }
+    .dot-kept { background: #b9babc; }
+    .dot-minority { border: 2px solid #b9babc; }
 
-    
+    .chart-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px;
+      font: 400 17px/1.3 "adobe-caslon-pro", serif; color: #000; padding: 16px 0 0;
+    }
+    .notes { font-size: 13px; line-height: 1.55; color: var(--label); padding-top: 28px; padding-bottom: 8px; }
+    .notes h2 { font: 400 22px/1.2 "adobe-caslon-pro", serif; color: #000; margin: 0 0 8px; }
+    .notes p { margin: 0 0 14px; }
+    .site-footer { text-align: center; }
+
+    /* On very short screens (high zoom), let the title scroll away and pin only the column labels */
+    @media (max-height: 420px) {
+      .chart-title { position: static; }
+      thead th { top: 0; }
+    }
+
+    @media (max-width: 1080px) {
+      td.party, .president { white-space: normal; }
+    }
+
+    @media (max-width: 960px) {
+      .chart { padding: 0 8px; }
+      .chart-title { padding: 12px 0 8px; }
+      table { font-size: 12.5px; table-layout: fixed; }
+      .key { font-size: 11px; gap: 2px 10px; }
+      .key .dot { margin-right: 4px; }
+      th:nth-child(1) { width: 13%; }
+      th:nth-child(2) { width: 29%; }
+      th.control { width: 13.5%; }
+      thead th { font-size: 11px; padding: 6px 1px; white-space: normal; }
+      th.num { padding-right: 4px; white-space: normal; }
+      td, tbody th { padding: 6px 4px; }
+      .party { display: none; }
+      .party-small { display: block; font-size: 11px; line-height: 1.25; color: var(--label); }
+      .president { gap: 6px; line-height: 1.2; white-space: normal; }
+      .president img { width: 28px; height: 28px; }
+      .pct { display: block; min-width: 0; font-size: 11px; }
+      td.control, th.control { text-align: center; white-space: normal; }
+      .control .dot { margin: 0; }
+      .control .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    }
+
+    @media (max-width: 480px) {
+      .president img { width: 22px; height: 22px; }
+      .president { gap: 5px; }
+      td, tbody th { padding-left: 3px; }
+    }
+
+    @media (max-width: 359px) {
+      .president img { display: none; }
+      table { font-size: 11.5px; }
+      .pct { letter-spacing: -.3px; }
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
       <div class="masthead">
-        <a href="../index.html" class="site-title" style="font-family: 'Poltawski Nowy', serif; font-size: clamp(24px,3vw,36px); text-decoration:none; color:#111;">Ari Winkleman</a>
+        <a href="../index.html" class="site-title" >Ari Winkleman</a>
       </div>
       <div class="contact-icons" style="display:flex; gap:14px; align-items:center;">
         <a href="https://www.linkedin.com/in/ari-winkleman/" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -68,61 +147,48 @@
     </div>
   </header>
 
-  <br><br>
-
-  <main id="content" class="content-wrapper">
-    <header class="text-center mb-6">
-      <h1 class="text-3xl font-bold mb-2" style="font-family:'Poltawski Nowy', serif;">US Midterm Election Seat Changes</h1>
-      <p class="text-gray-600 text-sm">Gains and losses in House and Senate seats by party and year</p>
+  <main id="content">
+   <div class="chart">
+    <header class="chart-title" id="chart-title">
+      <h1 id="chart-heading">US Midterm Election Seat Changes</h1>
+      <p>Gains and losses in House and Senate seats by party and year</p>
+      <ul class="key" aria-label="Control of the chamber">
+        <li><span class="dot dot-lost"></span>Lost control</li>
+        <li><span class="dot dot-gained"></span>Gained control</li>
+        <li><span class="dot dot-kept"></span>Maintained majority</li>
+        <li><span class="dot dot-minority"></span>Remained minority</li>
+      </ul>
     </header>
 
-    <div class="overflow-x-auto flex justify-center">
-      <table class="border-collapse shadow bg-white rounded-xl overflow-hidden" style="min-width:700px;">
-        <thead class="bg-gray-200 text-gray-800">
-          <tr>
-            <th class="p-2 text-left">Year</th>
-            <th class="p-2 text-left">President</th>
-            <th class="p-2 text-left">Party</th>
-            <th class="p-2 text-left">House Change</th>
-            <th class="p-2 text-left">Senate Change</th>
-            <th class="p-2 text-center">House Control</th>
-            <th class="p-2 text-center">Senate Control</th>
-          </tr>
-        </thead>
-        <tbody id="table-body"></tbody>
-      </table>
+    <table aria-labelledby="chart-heading">
+      <thead>
+        <tr>
+          <th scope="col">Year</th>
+          <th scope="col">President</th>
+          <th scope="col" class="party">Party</th>
+          <th scope="col" class="num">House change</th>
+          <th scope="col" class="num">Senate change</th>
+          <th scope="col" class="control">House control</th>
+          <th scope="col" class="control">Senate control</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+
+    <div class="chart-foot">
+      <span>Source: Wikipedia, <a href="https://history.house.gov/Institution/Majority-Changes/Majority-Changes/" target="_blank" rel="noopener">house.gov</a></span>
+      <span>Chart by Ari Winkleman - winkitude.com</span>
     </div>
+   </div>
+
+  <section class="chart notes">
+    <h2>Notes</h2>
+    <p>* Though more Republicans were elected than Democrats to the House in 1916, third party Members of the 65th Congress (1917–1919) caucused with the Democrats to re-elect Speaker James Beauchamp “Champ” Clark. In 1918, Republicans achieved a clear majority and elected Frederick H. Gillett Speaker on the opening day of the 66th Congress (1919–1921). See, “The Start of the 66th Congress.” via <a href="https://history.house.gov/Institution/Majority-Changes/Majority-Changes/">house.gov</a></p>
+    <p>** Elections in the fall of 1930 had provided Republicans with a slim majority in the chamber. But between Election Day 1930 and the opening of the new Congress 13 months later, 14 Representatives-elect died. In the subsequent special elections to fill those vacancies, Democrats won enough seats to recapture the majority. On opening day, Democrats organized the chamber with several Members from third parties. via <a href="https://history.house.gov/Institution/Majority-Changes/Majority-Changes/">house.gov</a></p>
+  </section>
   </main>
 
-    <!-- Notes and Sources Section -->
-  <section class="content-wrapper text-gray-700 text-sm mt-12 mb-8 leading-relaxed">
-    <h2 class="text-lg font-semibold mb-3" style="font-family:'Poltawski Nowy', serif;">Notes</h2>
-    
-    <ul class="list-disc pl-6 mb-6">
-         * Though more Republicans were elected than Democrats to the House in 1916, third party Members of the 65th Congress (1917–1919) caucused with the Democrats to re-elect Speaker James Beauchamp “Champ” Clark. In 1918, Republicans achieved a clear majority and elected Frederick H. Gillett Speaker on the opening day of the 66th Congress (1919–1921). See, “The Start of the 66th Congress.”
-          via <a href="https://history.house.gov/Institution/Majority-Changes/Majority-Changes/">house.gov</a>
-    </ul>
-
-    <ul class="list-disc pl-6 mb-6">
-         ** Elections in the fall of 1930 had provided Republicans with a slim majority in the chamber.
-          But between Election Day 1930 and the opening of the new Congress 13 months later,
-          14 Representatives-elect died. In the subsequent special elections to fill those vacancies,
-          Democrats won enough seats to recapture the majority. On opening day, Democrats organized
-          the chamber with several Members from third parties. via <a href="https://history.house.gov/Institution/Majority-Changes/Majority-Changes/">house.gov</a>
-    </ul>
-
-    <h2 class="text-lg font-semibold mb-3" style="font-family:'Poltawski Nowy', serif;">Sources</h2>
-    <p class="text-gray-600">
-      Wikipedia,
-      <a href="https://history.house.gov/Institution/Majority-Changes/Majority-Changes/"
-         target="_blank" rel="noopener"
-         class="text-blue-700 underline hover:text-blue-900">
-        house.gov
-      </a>
-    </p>
-  </section>
-
-  <footer class="site-footer text-center py-6 text-sm text-gray-600">
+  <footer class="site-footer">
     <p>&copy; <span id="year"></span> Ari Winkleman. All Rights Reserved.</p>
   </footer>
 
@@ -154,26 +220,36 @@
       return isNaN(num) ? 0 : num;
     }
 
-    // Updated function for dark cell text contrast
+    // Red for losses, orange for gains; stronger color means a bigger share of the largest swing
     function heatColor(value, maxAbs) {
-      if (value === 0) return { bg: 'rgba(200,200,200,0.4)', color: '#000' }; 
-      const ratio = Math.abs(value) / maxAbs;
-      const alpha = 0.2 + ratio * 0.6;
-      const textColor = alpha > 0.6 ? '#fff' : '#000';
-      const bgColor = value > 0
-        ? `rgba(0,128,0,${alpha})`
-        : `rgba(220,0,0,${alpha})`;
-      return { bg: bgColor, color: textColor };
+      if (value === 0) return { bg: 'transparent', dark: false };
+      const alpha = 0.12 + (Math.abs(value) / maxAbs) * 0.78;
+      return {
+        bg: value > 0 ? `rgba(247,148,29,${alpha})` : `rgba(190,10,35,${alpha})`,
+        dark: value < 0 && alpha > 0.76
+      };
     }
 
-    function controlStatusDetailed(value, presidentParty) {
-      if (!value) return { text: 'Unknown', class: 'badge badge-gray' };
-      const val = value.toLowerCase();
-      if (val.includes('gain')) return { text: 'Gained', class: 'badge badge-green' };
-      if (val.includes('lost')) return { text: 'Lost', class: 'badge badge-red' };
+    function controlStatus(value) {
+      const val = (value || '').toLowerCase();
+      if (val.includes('gain')) return { text: 'Gained', dot: 'dot-gained' };
+      if (val.includes('lost')) return { text: 'Lost', dot: 'dot-lost' };
+      if (val.includes('minority')) return { text: 'Remained minority', dot: 'dot-minority' };
       if (val.includes('maintain') || val.includes('divided') || val.includes('coalition'))
-        return { text: 'Maintained', class: 'badge badge-gray' };
-      return { text: value, class: 'badge badge-gray' };
+        return { text: 'Maintained', dot: 'dot-kept' };
+      return { text: value || 'Unknown', dot: 'dot-kept' };
+    }
+
+    function changeCell(value, total, maxAbs) {
+      const pct = total ? ((value / total) * 100).toFixed(1) : '0.0';
+      const sign = value > 0 ? '+' : '';
+      const heat = heatColor(value, maxAbs);
+      return `<td class="num heat${heat.dark ? ' dark' : ''}" style="--heat:${heat.bg}"><b>${sign}${value}</b> <span class="pct">(${sign}${pct}%)</span></td>`;
+    }
+
+    function controlCell(value) {
+      const c = controlStatus(value);
+      return `<td class="control"><span class="dot ${c.dot}"></span><span class="label">${c.text}</span></td>`;
     }
 
     function formatPresidentImageName(name) {
@@ -206,40 +282,32 @@
         const totalHouse = safeParse(row['Total number of seats in the House']);
         const totalSenate = safeParse(row['Total number of seats in Senate']);
 
-        const housePct = totalHouse ? ((house / totalHouse) * 100).toFixed(1) : '0.0';
-        const senatePct = totalSenate ? ((senate / totalSenate) * 100).toFixed(1) : '0.0';
-
-        const houseArrow = house > 0 ? 'arrow-up text-green-700' : house < 0 ? 'arrow-down text-red-700' : '';
-        const senateArrow = senate > 0 ? 'arrow-up text-green-700' : senate < 0 ? 'arrow-down text-red-700' : '';
-
         const tr = document.createElement('tr');
-        tr.className = 'border-b hover:bg-gray-100 transition';
-
-        const partyColor = PARTY[row["President's party"]] || '#9aa0a6';
-        const houseColor = heatColor(house, maxHouse);
-        const senateColor = heatColor(senate, maxSenate);
-        const houseControl = controlStatusDetailed(row['House_control_change'], row["President's party"]);
-        const senateControl = controlStatusDetailed(row['Senate_control_change'], row["President's party"]);
+        const name = row['Sitting president'];
+        const party = row["President's party"];
 
         tr.innerHTML = `
-          <td class="p-2 font-semibold border-l-8" style="border-color:${partyColor}">${row['Year']}</td>
-          <td class="p-2 flex items-center space-x-2">
-            <img src="images/presidents/${formatPresidentImageName(row['Sitting president'])}" alt="${row['Sitting president']}" class="w-8 h-8 rounded-full object-cover border" />
-            <span>${row['Sitting president']}</span>
-          </td>
-          <td class="p-2" style="color:${partyColor}">${row["President's party"]}</td>
-          <td class="p-2 ${houseArrow}" style="background:${houseColor.bg}; color:${houseColor.color}">
-            ${house > 0 ? '+' : house < 0 ? '' : ''}${house} (${housePct}%)
-          </td>
-          <td class="p-2 ${senateArrow}" style="background:${senateColor.bg}; color:${senateColor.color}">
-            ${senate > 0 ? '+' : senate < 0 ? '' : ''}${senate} (${senatePct}%)
-          </td>
-          <td class="p-2 text-center"><span class="${houseControl.class}">${houseControl.text}</span></td>
-          <td class="p-2 text-center"><span class="${senateControl.class}">${senateControl.text}</span></td>
+          <th scope="row" class="year" style="--party:${PARTY[party] || '#9aa0a6'}">${row['Year']}</th>
+          <td><div class="president">
+            <img src="images/presidents/${formatPresidentImageName(name)}" alt="" />
+            <span>${name}<span class="party-small">${party}</span></span>
+          </div></td>
+          <td class="party">${party}</td>
+          ${changeCell(house, totalHouse, maxHouse)}
+          ${changeCell(senate, totalSenate, maxSenate)}
+          ${controlCell(row['House_control_change'])}
+          ${controlCell(row['Senate_control_change'])}
         `;
         tbody.appendChild(tr);
       });
     }
+
+    // Keep the column labels directly under the title, whatever height the title wraps to
+    const titleBlock = document.getElementById('chart-title');
+    const setTitleHeight = () =>
+      document.documentElement.style.setProperty('--title-h', titleBlock.offsetHeight + 'px');
+    setTitleHeight();
+    new ResizeObserver(setTitleHeight).observe(titleBlock);
 
     Papa.parse('midterms.csv', {
       download: true,

@@ -236,6 +236,22 @@
     "keywords": ["measles", "vaccine", "CDC", "public health", "outbreak", "USA"],
      "accessibility_title": "Measles cases on the rise",
     "accessibility_description": "A three-panel chart showing US measles cases from 1963 to 2026, marking the vaccine's licensing, the 1989 second-dose recommendation, and elimination being declared in 2000, before zooming in on a recent resurgence in cases."
+  },
+
+  {
+    "image": "2026-12-30-high-water.png",
+    "date": "2026-12-30",
+    "keywords": ["groundwater", "water table", "Sharon", "Massachusetts", "rain", "weather", "climate", "USGS"],
+    "accessibility_title": "High water",
+    "accessibility_description": "A chart of groundwater depth at a USGS well in Norfolk, MA, near Sharon, from 1964 to 2026. Monthly readings are dots until August 2001, then a line shows the daily average. The water table was 3.69 feet below ground on December 29, 2026, its highest since the record of 3.60 feet on March 30, 2010. Three months earlier it was 7.94 feet down, near the record low of 8.35 feet from September 2016."
+  },
+
+  {
+    "image": "2026-12-30-after-the-storms.png",
+    "date": "2026-12-30",
+    "keywords": ["rain", "storm", "groundwater", "water table", "Sharon", "Massachusetts", "weather", "NOAA", "USGS"],
+    "accessibility_title": "After the storms",
+    "accessibility_description": "Two charts covering December 13 to 30, 2026. Bars show daily rain at Norwood Memorial Airport, with 3.04 inches on December 24 and 3.26 inches on December 28. A line shows groundwater near Sharon, MA rising 2.3 feet, from 5.62 feet below ground before the storms to a peak of 3.31 feet on December 29."
   }
 
 ]

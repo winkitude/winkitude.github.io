@@ -1,14 +1,106 @@
 [
   {
-    "image": "2027-01-01-lastfm-top-50.png",
+    "image": "2027-01-01-lastfm-report-top-50.png",
     "date": "2027-01-01",
     "keywords": [
       "last.fm",
       "music",
-      "listening habits"
+      "listening habits",
+      "rank chart",
+      "Modest Mouse"
     ],
     "accessibility_title": "All-time top 50",
     "accessibility_description": "A rank chart of my 50 most-played artists on last.fm from 2008 to 2026, colored by genre. Modest Mouse has been first every year. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-01-lastfm-report-2026.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits",
+      "2026",
+      "Pavement",
+      "The Walkmen",
+      "Memorials"
+    ],
+    "accessibility_title": "My 2026 in music",
+    "accessibility_description": "My most-played artists and songs of 2026. Pavement led the artists with 772 plays, ahead of The Walkmen with 770. Life Could Be a Cloud by Memorials led the songs with 91. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-01-lastfm-report-who-won-each-year.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits",
+      "bar chart",
+      "Electrelane",
+      "Beach House"
+    ],
+    "accessibility_title": "Who won each year",
+    "accessibility_description": "A bar chart of my most-played artist each year from 2008 to 2026. The highest count was Electrelane in 2010, with 2,896 plays. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-01-lastfm-report-last-five-years.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits",
+      "Pavement",
+      "Modest Mouse"
+    ],
+    "accessibility_title": "The last five years",
+    "accessibility_description": "My 20 most-played artists from 2022 to 2026. Pavement is first with 2,348 plays. Modest Mouse, first all time, is 18th. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-01-lastfm-report-side-projects.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits",
+      "side projects",
+      "The Walkmen",
+      "Hamilton Leithauser",
+      "Modest Mouse"
+    ],
+    "accessibility_title": "Bands plus side projects",
+    "accessibility_description": "My all-time list with bands and their side projects counted as one. The Walkmen, with Hamilton Leithauser and others, reach 14,154 plays and pass Modest Mouse at 12,494. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-01-lastfm-report-by-city.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits",
+      "map",
+      "New York",
+      "cities"
+    ],
+    "accessibility_title": "Where the bands are from",
+    "accessibility_description": "A map of home cities for my all-time top 50 artists. New York Metro leads with 14, then Austin with 4, and Chicago and the Los Angeles area with 3 each. Links to the full interactive report.",
+    "article_url": "charts/lastfm_report.html"
+  },
+  {
+    "image": "2027-01-01-lastfm-report-by-genre.png",
+    "date": "2027-01-01",
+    "keywords": [
+      "last.fm",
+      "music",
+      "listening habits",
+      "genre",
+      "indie rock"
+    ],
+    "accessibility_title": "My top 50 by genre",
+    "accessibility_description": "My all-time top 50 artists sorted into ten genres, compared with 2008. Indie and alternative rock leads with 12 artists. Alt-country went from none to 4. Links to the full interactive report.",
     "article_url": "charts/lastfm_report.html"
   },
   {

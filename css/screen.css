@@ -232,7 +232,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .masthead a { display: inline-block; position: relative; }
 
 /* Ensure icons sit above any accidental overlays */
-.contact-icons { position: relative; z-index: 2; }
+.contact-icons { position: relative; z-index: 2; display: flex; gap: 16px; align-items: center; }
 .contact-icons a { display: inline-flex; align-items: center; }
 
 
@@ -242,3 +242,6 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* (Optional) belt-and-suspenders: allow clicks on the SVG itself */
 .contact-icons svg { pointer-events: auto; cursor: pointer; }
+
+/* h1 page titles keep the look of the old h2s */
+h1.prelede { font-weight: bold; }
